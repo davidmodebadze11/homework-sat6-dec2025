@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web development - Wikipedia</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #202122;
+            background-color: #f8f9fa; 
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            color: #000;
+            margin-top: 1em;
+            padding-bottom: 0.1em;
+            border-bottom: 1px solid #a2a9b1;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            border-bottom: none; 
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        h3 {
+            font-size: 1.25em;
+            border-bottom: none;
+        }
+
+        a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+
+        a:hover,
+        a:focus {
+            text-decoration: underline;
+        }
+
+        a:visited {
+            color: #4b2e83;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #ffd54f;
+            outline-offset: 2px;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px 60px 20px;
+            display: flex; 
+            gap: 36px;
+        }
+
+        .main-content {
+            order: 1; 
+            flex-grow: 1;
+            padding-left: 25%; 
+            margin-top: -75%;
+            max-width: 860px;
+        }
+
+        .toc-container {
+            width: 260px;
+            flex-shrink: 0; 
+            order: 0; 
+        }
+
+        .toc {
+            border: 1px solid #d0d6db;
+            background-color: #ffffff;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            line-height: 1.45;
+            box-shadow: 0 2px 6px rgba(20,20,20,0.05);
+            border-radius: 6px;
+        }
+
+        @media (min-width: 901px) {
+            .toc-container {
+                position: sticky;
+                top: 24px;
+                align-self: start;
+            }
+        }
+
+        .toc h3 {
+            font-size: 1.05em;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 1px solid #e6eaed;
+            padding: 6px 0;
+            margin: 0 0 10px 0;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 5px;
+        }
+
+        .toc ul ul {
+            padding-left: 15px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 900px) {
+            .page-wrapper {
+                flex-direction: column; 
+            }
+            .main-content {
+                order: 0;
+                padding-left: 0;
+            }
+            .toc-container {
+                width: 100%;
+                order: 1; 
+            }
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 12px;
+            background: #0645ad;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <a class="skip-link" href="#intro">Skip to main content</a>
+
+    <div class="page-wrapper">
+        
+        <nav class="toc-container" aria-label="Table of contents">
+            <div class="toc" role="navigation">
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#evolution">1 Evolution of the World Wide Web and web development</a>
+                        <ul>
+                            <li><a href="#web1">1.1 Origin/ Web 1.0</a></li>
+                            <li><a href="#web2">1.2 Web 2.0</a></li>
+                            <li><a href="#web3">1.3 Web 3.0</a></li>
+                            <li><a href="#evolution-tech">1.4 Evolution of web development technologies</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#lifecycle">2 Web development life cycle</a>
+                        <ul>
+                            <li><a href="#analysis">2.1 Analysis</a></li>
+                            <li><a href="#planning">2.2 Planning: sitemap and wireframe</a></li>
+                            <li><a href="#design">2.3 Design and layout</a></li>
+                            <li><a href="#content">2.4 Content creation</a></li>
+                            <li><a href="#development">2.5 Development</a></li>
+                            <li><a href="#testing">2.6 Testing, review and launch</a></li>
+                            <li><a href="#maintenance">2.7 Maintenance and updating</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#methodologies">3 Traditional development methodologies</a></li>
+                    <li><a href="#technologies">4 Key technologies in web development</a>
+                        <ul>
+                            <li><a href="#frontend">4.1 Front-end development</a></li>
+                            <li><a href="#backend">4.2 Back-end development</a></li>
+                            <li><a href="#fullstack">4.3 Full-stack development</a></li>
+                            <li><a href="#devtools">4.4 Web development tools and environments</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#security">5 Security practices in web development</a></li>
+                    <li><a href="#agile">6 Agile methodology in web development</a></li>
+                    <li><a href="#seealso">7 See also</a></li>
+                    <li><a href="#references">8 References</a></li>
+                </ul>
+            </div>
+            </div>
+
+
+        <main class="main-content" role="main">
+            <header>
+                <h1>Web development</h1>
+                <p style="font-style: italic;">From Wikipedia, the free encyclopedia</p>
+            </header>
+
+            <section id="intro">
+                <p>
+                    <b>Web development</b> is the work involved in developing a website for the Internet (World Wide Web) or an intranet (a private network). Web development can range from developing a simple single static page of plain text to complex web applications, electronic businesses, and social network services.
+                </p>
+                <p>
+                    Among web professionals, "web development" usually refers to the main non-design aspects of building web sites: writing markup and coding.
+                </p>
+            </section>
+
+
+            <h2 id="evolution">Evolution of the World Wide Web and web development</h2>
+            <p>The journey of web development technologies began with simple HTML pages in the early days of the internet. Over time, advancements led to the incorporation of CSS for styling and JavaScript for interactivity.</p>
+
+            <h3 id="web1">Origin/ Web 1.0</h3>
+            <p>Tim Berners-Lee created the World Wide Web in 1989 at CERN. Web 1.0 is described as the first paradigm wherein users could only view material.</p>
+
+            <h3 id="web2">Web 2.0</h3>
+            <p>Web 2.0 marks a shift in internet usage, emphasizing interactivity, user engagement, and communication.</p>
+
+            <h3 id="web3">Web 3.0</h3>
+            <p>Web 3.0, considered the third and current version of the web, envisions a complete redesign including the integration of metadata and precise information delivery.</p>
+
+            <h3 id="evolution-tech">Evolution of web development technologies</h3>
+            <p>This includes the move from Static HTML pages to AJAX, SPAs, and Serverless computing.</p>
+
+
+            <h2 id="lifecycle">Web development life cycle</h2>
+            <p>The web development life cycle is a method that outlines the stages involved in building websites and web applications.</p>
+
+            <h3 id="analysis">Analysis</h3>
+            <p>Phase one involves crafting a web strategy and analyzing how a website can effectively achieve its goals.</p>
+
+            <h3 id="planning">Planning: sitemap and wireframe</h3>
+            <p>It is crucial for web developers to be engaged in formulating a plan and determining the optimal architecture.</p>
+
+            <h3 id="design">Design and layout</h3>
+            <p>The design phase is divided into Information Design and Graphic Design.</p>
+
+            <h3 id="content">Content creation</h3>
+            <p>The primary purpose of content production is to create a communication channel through the user interface.</p>
+
+            <h3 id="development">Development</h3>
+            <p>During this stage, the website is built while keeping its fundamental goal in mind.</p>
+
+            <h3 id="testing">Testing, review and launch</h3>
+            <p>The quality assurance team performs rigorous testing for functionality and compatibility.</p>
+
+            <h3 id="maintenance">Maintenance and updating</h3>
+            <p>Ongoing support and updates to the website after launch.</p>
+
+            
+            <h2 id="methodologies">Traditional development methodologies</h2>
+            <p>Includes methodologies like Waterfall, SSADM, and Prototyping, which provide structured approaches to development.</p>
+
+
+            <h2 id="technologies">Key technologies in web development</h2>
+            
+            <h3 id="frontend">Front-end development</h3>
+            <p>Involves HTML, CSS, and JavaScript to create the user interface and user experience (UX) of a web application.</p>
+
+            <h3 id="backend">Back-end development</h3>
+            <p>Involves server-side logic, database management, and building Application Programming Interfaces (APIs).</p>
+
+            <h3 id="fullstack">Full-stack development</h3>
+            <p>Developers who possess the skills to work confidently on both the front-end and back-end aspects of an application.</p>
+
+            <h3 id="devtools">Web development tools and environments</h3>
+            <p>Covers Integrated Development Environments (IDEs), browser developer tools, and version control systems.</p>
+
+
+            <h2 id="security">Security practices in web development</h2>
+            <p>Security is paramount to protect against common cyber threats, including SQL injection, cross-site scripting (XSS), and cross-site request forgery (CSRF).</p>
+
+
+            <h2 id="agile">Agile methodology in web development</h2>
+            <p>Agile is a set of principles and values that prioritize flexibility, collaboration, and customer satisfaction using frameworks like Scrum and Kanban.</p>
+
+            
+            <h2 id="seealso">See also</h2>
+            <ul style="list-style-type: square;">
+                <li><a href="#">Web design</a></li>
+                <li><a href="#">Web application development</a></li>
+                <li><a href="#">Web developer</a></li>
+            </ul>
+
+            <h2 id="references">References</h2>
+            <ol style="font-size: 0.9em;">
+                <li>"What is Web Development? - Definition from Techopedia"</li>
+                <li>Campbell, Jennifer (2017). Web Design: Introductory.</li>
+            </ol>
+
+        </main>
+    </div>
+
+</body>
+</html>
